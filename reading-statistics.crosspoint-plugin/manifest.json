@@ -3,11 +3,16 @@
   "title": "Reading Statistics",
   "description": "Reading stats & sync (Dessen App)",
   "author": "Jadehawk",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "compatibility": {
-    "firmware_family": ["crosspoint"],
+    "firmware_family": [
+      "crosspoint"
+    ],
     "plugin_api_min": 1,
-    "requires": ["stats.native.v1", "ui.dashboard.v2"]
+    "requires": [
+      "stats.native.v1",
+      "ui.dashboard.v2"
+    ]
   },
   "home_shortcut": {
     "label": "Reading Statistics",
@@ -67,6 +72,7 @@
   },
   "optional_permissions": {
     "device_identity": true,
-    "history_identity": true
+    "history_identity": true,
+    "kosync_read": true
   }
 }

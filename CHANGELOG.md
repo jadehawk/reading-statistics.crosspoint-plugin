@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.16
+
+- Connect to a CrossPoint-compatible statistics server using the KOSync account already configured in compatible firmware, or use the existing Techy-Notes pairing flow.
+- Use the configured account without exposing credentials to the app. Show server identity, compact refresh age, and account-specific cached statistics.
+- Display provider-specific metrics: Last 7 Days, Active Days, Finished, Best Streak and Read Today for the KOSync provider; retain Techy-Notes statistics and uploads.
+- Organize Settings into Connection, Sync Actions and Preferences. Improve narrow-screen dialog spacing, touch targets, physical navigation and refresh-error recovery.
+- Correct physical calendar navigation at the current-month boundary. Preserve local history and existing pairing.
+- Use the tested 90 KiB Dessen app. The KOSync option requires compatible updated firmware; the existing pairing option remains available. Plugin Hub compatibility requirements are unchanged.
+
 ## 0.1.15
 
 - Shorten the last refresh status to compact minute, hour and day labels; avoid truncation on Settings.

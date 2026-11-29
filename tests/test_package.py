@@ -1,6 +1,7 @@
 """Validate the standalone device-only plugin payload and firmware contract."""
 import json
 import re
+import struct
 import unittest
 from pathlib import Path
 
@@ -34,6 +35,11 @@ class PluginPackageTests(unittest.TestCase):
             self.assertRegex(name, r"^[A-Za-z0-9._/-]+$")
             self.assertNotIn("..", Path(name).parts)
             self.assertTrue((PLUGIN / name).is_file(), name)
+
+    def test_dessen_guest_allocation(self):
+        app = (PLUGIN / "app.bin").read_bytes()
+        self.assertEqual(struct.unpack_from("<I", app, 4)[0], 90 * 1024)
+        self.assertLess(len(app), 90 * 1024)
 
     def test_home_shortcut_contract(self):
         shortcut = self.manifest["home_shortcut"]

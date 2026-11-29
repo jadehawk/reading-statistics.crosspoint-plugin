@@ -10,7 +10,7 @@ enable **Settings > Connectivity > Plugins**, then open
 
 The **offline dashboard** needs `stats.native.v1` and `ui.dashboard.v2`; the seventh **Server Sync** page requires the updated Razor-Crest native dashboard renderer. The manifest requires both native dashboard capabilities for catalog discovery. Existing stock CrossPoint v0.1.13 installations are unaffected. Existing Razor-Crest firmware limited to six pages must be upgraded before installing this dual-mode release.
 
-The Dessen entry in `device.json` describes the bundled `app.bin`, and `manifest.json` declares its permissions and lists it for installation. v0.1.15 bundles the compact Rust application (83 KiB guest allocation). The SD dashboard and Dessen app share the persistent pairing file. On the updated Razor-Crest firmware, **Upload & refresh** uploads this reader's own JSONL history in resumable batches and refreshes server totals from the receipt. The optional identity grants enable this operation only on capable hosts. The top-level `events_fallback_only` flag prevents the updated firmware from running declarative session and sleep events alongside the Dessen app. Stock CrossPoint ignores the flag and retains SD pairing and measured-session upload. Do not use cumulative upload on older firmware lacking this fallback guard.
+The Dessen entry in `device.json` describes the bundled `app.bin`, and `manifest.json` declares its permissions and lists it for installation. v0.1.16 bundles the compact Rust application (90 KiB guest allocation). The SD dashboard and Dessen app share the persistent pairing file. On the updated Razor-Crest firmware, **Upload & refresh** uploads this reader's own JSONL history in resumable batches and refreshes server totals from the receipt. The optional identity grants enable this operation only on capable hosts. The top-level `events_fallback_only` flag prevents the updated firmware from running declarative session and sleep events alongside the Dessen app. Stock CrossPoint ignores the flag and retains SD pairing and measured-session upload. Do not use cumulative upload on older firmware lacking this fallback guard.
 
 On Razor-Crest firmware with Dessen capture support, set the firmware sleep screen to Custom, then turn on **Stats on Sleep** in the Reading Statistics settings. The setting defaults to Off. The app updates its own sleep image after server stats refresh and on unpaired launches. Turning it off restores the firmware's regular wallpaper selection. The app uses generic capture and rename to publish the selected page to `/sleep.bmp`, preserving the original custom image as `/sleep-backup.bmp` and restoring it when disabled.
 
@@ -63,6 +63,12 @@ clock is invalid, monthly figures are unavailable rather than inferred from the
 last session. The seven-day bar chart remains a rolling seven-day view.
 
 ## Server Sync and persistent pairing
+
+### Optional configured KOSync account
+
+On updated compatible firmware, Settings shows **Use - KOSYNC Account** if a KOSync account is configured. Choose this option to retrieve statistics from the configured CrossPoint-compatible server using firmware-managed authentication. The app never reads or stores the username, password or password hash. This mode provides read-only overview statistics and account-specific offline caching; it does not support server calendar, history upload, or web login. Last 7 Days and Read Today follow the server's UTC day. Unsupported or unavailable metrics display N/A. Requests inherit the native KOSync transport policy; HTTPS certificate verification is not enabled by that policy.
+
+To use Techy-Notes device-code pairing instead, choose **Use - Techy-Notes Server**. Disconnect the current provider before switching. Existing paired readers keep their pairing. Offline statistics remain available without either connection.
 
 The same plugin can upload measured `reader.session` events to Techy-Notes **without KOSync**. Server pairing is optional; the offline dashboard never depends on the server. The production endpoint is `https://sync.techy-notes.com`. Existing beta-only pairing tokens may require re-pairing with production; keep the persistent token file intact.
 
