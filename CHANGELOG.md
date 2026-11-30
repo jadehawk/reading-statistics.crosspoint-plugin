@@ -2,7 +2,7 @@
 
 ## 0.1.17
 
-- Reduce the Dessen guest allocation from 90 KiB to 88 KiB by sharing selected compiled helper routines and using exact RV32IM-friendly arithmetic. Preserve the existing UI, permissions and functionality.
+- Reduce the Dessen guest allocation from 90 KiB to 87 KiB by sharing compiled helpers, using exact RV32IM-friendly arithmetic, and compacting confirmation state and statistics cache operations. Preserve the existing UI, permissions and functionality.
 
 ## 0.1.16
 
