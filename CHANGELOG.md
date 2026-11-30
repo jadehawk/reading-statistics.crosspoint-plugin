@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.17
+
+- Reduce the Dessen guest allocation from 90 KiB to 88 KiB by sharing selected compiled helper routines and using exact RV32IM-friendly arithmetic. Preserve the existing UI, permissions and functionality.
+
 ## 0.1.16
 
 - Connect to a CrossPoint-compatible statistics server using the KOSync account already configured in compatible firmware, or use the existing Techy-Notes pairing flow.

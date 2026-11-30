@@ -3,7 +3,7 @@
   "title": "Reading Statistics",
   "description": "Reading stats & sync (Dessen App)",
   "author": "Jadehawk",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "compatibility": {
     "firmware_family": [
       "crosspoint"
