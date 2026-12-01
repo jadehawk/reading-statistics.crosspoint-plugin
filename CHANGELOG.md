@@ -2,6 +2,9 @@
 
 ## 0.1.17
 
+- Improve physical-button focus with shaded Settings buttons and selected book rows, and replace missing Dessen book covers with a lightweight stack-of-books illustration.
+- Improve the stock Dessen fallback with adaptive typography, per-book logged reading time, last recorded progress, and unknown indicators for unavailable time-of-day data. Plugin Hub requirements remain unchanged.
+
 - Reduce the Dessen guest allocation from 90 KiB to 86 KiB by sharing compiled helpers, using exact RV32IM-friendly arithmetic, and compacting confirmation and active network operation states, and sharing statistics cache operations, and reducing temporary dashboard labels and footer buffers. Preserve permissions and functionality.
 - Display Wi-Fi and synchronization progress during history upload and server refresh, with an extended waiting message on physical-button readers and a connected checkmark on currently supported touch readers.
 
