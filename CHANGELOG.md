@@ -2,7 +2,7 @@
 
 ## 0.1.17
 
-- Reduce the Dessen guest allocation from 90 KiB to 88 KiB by sharing compiled helpers, using exact RV32IM-friendly arithmetic, and compacting confirmation state and statistics cache operations. Preserve permissions and functionality.
+- Reduce the Dessen guest allocation from 90 KiB to 87 KiB by sharing compiled helpers, using exact RV32IM-friendly arithmetic, and compacting confirmation and active network operation states, and sharing statistics cache operations. Preserve permissions and functionality.
 - Display Wi-Fi and synchronization progress during history upload and server refresh, with an extended waiting message on physical-button readers and a connected checkmark on currently supported touch readers.
 
 ## 0.1.16

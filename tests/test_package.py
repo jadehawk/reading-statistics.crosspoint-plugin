@@ -38,8 +38,8 @@ class PluginPackageTests(unittest.TestCase):
 
     def test_dessen_guest_allocation(self):
         app = (PLUGIN / "app.bin").read_bytes()
-        self.assertEqual(struct.unpack_from("<I", app, 4)[0], 88 * 1024)
-        self.assertLess(len(app), 88 * 1024)
+        self.assertEqual(struct.unpack_from("<I", app, 4)[0], 87 * 1024)
+        self.assertLess(len(app), 87 * 1024)
 
     def test_home_shortcut_contract(self):
         shortcut = self.manifest["home_shortcut"]
