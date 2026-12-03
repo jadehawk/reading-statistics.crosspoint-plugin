@@ -2,6 +2,8 @@
 
 ## 0.1.17
 
+- r16: require re-pairing after HTTP 401 from Techy-Notes refresh, history upload or Web PIN requests. Preserve local reading history and upload checkpoints; do not invalidate pairing for other network or server failures. Retain the 98 KiB guest allocation and existing firmware/server requirements.
+
 - r15: batch history upload and calendar refresh, native Wi-Fi selection on pairing, additive CrossInk 2.0 and vCodex history import, explicit new-history and hardware-transfer confirmations, and hardware-bound local pairing. Preserve original history IDs and avoid duplicate server totals. Requires matching firmware and server 0.1.5 for transfer.
 - r15 uses a 98 KiB guest allocation. Picco hardware transfer and subsequent upload verified; X3/X4 allocation remains pending. No release published yet.
 
