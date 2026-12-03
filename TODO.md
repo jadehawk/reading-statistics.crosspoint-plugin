@@ -2,7 +2,13 @@
 
 > Findings and ideas recorded **2026-11-12**. This is a future-planning document, **not a claim that synchronization has shipped**.
 
-## Current implementation (verified against repositories)
+## Current status (2026-12-02)
+
+The r15 Dessen app implements cumulative JSONL statistics upload, native legacy import, batched networking, explicit history-lifetime confirmation and reader replacement. Picco transfer and new-session accounting were verified against the server. Remaining: 98 KiB guest allocation on X3/X4, duplicate local book identities, power-lock warning, timezone correction of already uploaded dates, and optional ahead-only Book Progress Sync. Reading progress remains separate via KOSync.
+
+The following November 12 notes are historical design records, not the current implementation.
+
+## Original implementation (2026-11-12)
 
 - **Reading Statistics plugin v0.1.8** is a declarative, offline, six-page dashboard (`reading-statistics.crosspoint-plugin/device.json`). It has no networking code. Razor-Crest firmware owns the statistics collector, SD BIN store, import engine, and renderer. It advertises `stats.native.v1` and `ui.dashboard.v1`; stock CrossPoint does not provide this same native historical store.
 - Razor-Crest firmware stores `/.crosspoint/reading-stats/global_v2.bin`, per-book `book_<path_hash>_v2.bin`, transaction/recovery markers, a book index, and one-time import receipts. See `src/util/ReadingStatsData.h` and `docs/reading-stats-plugin-architecture.md` in the Razor-Crest repository.

@@ -2,6 +2,9 @@
 
 ## 0.1.17
 
+- r15: batch history upload and calendar refresh, native Wi-Fi selection on pairing, additive CrossInk 2.0 and vCodex history import, explicit new-history and hardware-transfer confirmations, and hardware-bound local pairing. Preserve original history IDs and avoid duplicate server totals. Requires matching firmware and server 0.1.5 for transfer.
+- r15 uses a 98 KiB guest allocation. Picco hardware transfer and subsequent upload verified; X3/X4 allocation remains pending. No release published yet.
+
 - Improve physical-button focus with shaded Settings buttons and selected book rows, and replace missing Dessen book covers with a lightweight stack-of-books illustration.
 - Improve the stock Dessen fallback with adaptive typography, per-book logged reading time, last recorded progress, and unknown indicators for unavailable time-of-day data. Plugin Hub requirements remain unchanged.
 

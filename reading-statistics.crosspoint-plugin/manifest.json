@@ -73,6 +73,7 @@
   "optional_permissions": {
     "device_identity": true,
     "history_identity": true,
-    "kosync_read": true
+    "kosync_read": true,
+    "history_import": true
   }
 }

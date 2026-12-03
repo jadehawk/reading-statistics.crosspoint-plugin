@@ -18,7 +18,7 @@ class UnifiedReadingStatsTests(unittest.TestCase):
         self.assertEqual(self.manifest["version"], "0.1.17")
         self.assertIs(self.device["events_fallback_only"], True)
         self.assertEqual(self.manifest["optional_permissions"], {
-            "device_identity": True, "history_identity": True, "kosync_read": True,
+            "device_identity": True, "history_identity": True, "kosync_read": True, "history_import": True,
         })
         self.assertEqual(self.manifest["permissions"]["filesystem"]["read"], [
             "/.crosspoint/reading_sessions.jsonl", "/Books/**",
