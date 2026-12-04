@@ -151,7 +151,7 @@ async function mount(container,api){
   stats.append(checks);controls.append(stats);
   const goal=field('number','Minutes',String(cfg.goal));goal.min=1;goal.max=1440;goal.onchange=()=>{cfg.goal=C.settings({...cfg,goal:Number(goal.value)}).goal;goal.value=cfg.goal;draw();};
   controls.append(label('Set Daily Goal (minutes)',goal));
-  if(annualAvailable()){
+  {
    const year=field('number','Books',String(cfg.yearGoal));year.min=1;year.max=1000;
    year.onchange=()=>{cfg.yearGoal=C.settings({...cfg,yearGoal:Number(year.value)}).yearGoal;year.value=cfg.yearGoal;draw();};
    controls.append(label('Set Books Read Goal (Year)',year));

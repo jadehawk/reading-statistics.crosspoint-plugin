@@ -61,6 +61,14 @@ if(wide>350)check(getComputedStyle(grid).gridTemplateColumns.split(' ').length==
 host.style.maxWidth='310px';check(getComputedStyle(grid).gridTemplateColumns.split(' ').length===2,'two-column grid');
 check(host.scrollWidth<=host.clientWidth+1,'no narrow overflow');host.style.maxWidth='';
 const C=globalThis.ReadingStatsWebCore,O=globalThis.ReadingStatsWebOverlay;
+const yearGoal=[...document.querySelectorAll('.rs-controls label')].find(e=>e.textContent.includes('Set Books Read Goal (Year)'));
+check(yearGoal,'yearly goal available without server');
+check(![...document.querySelectorAll('.rs-checks label')].some(e=>e.textContent.includes('Yearly book goal')),'unavailable annual progress hidden');
+yearGoal.querySelector('input').value='42';yearGoal.querySelector('input').dispatchEvent(new Event('change'));
+click('Save preferences');await until(()=>document.querySelector('.rs-content').textContent.includes('Preferences saved.'));
+check(JSON.parse(new TextDecoder().decode(files.get(dir+'/web-settings.json'))).yearGoal===42,'offline annual target saved');
+canvas=document.querySelector('canvas');
+
 for(const border of C.BORDERS)for(const decorator of C.DECORATORS){
  const tmp=document.createElement('canvas');O.drawOverlay(tmp,[['Today','10m'],['Streak','1 day']],{...C.settings({border,decorator,device:'xteink_x3'})});
  check(tmp.getContext('2d').getImageData(0,0,1,1).data[3]===0,'transparent '+border+' '+decorator);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.18
+
+- Set a yearly book goal offline in the WebUI or Full native editor. Annual progress is shown only with valid year-specific completion counts. Native Techy-Notes PIN pairing supports the new paired overview completion fields; older servers remain compatible. Universal native binary unchanged.
+
 ## 0.1.17
 
 - One plugin identity and version with two validated packages: Universal (101 KiB guest allocation) and Full (132 KiB, for compatible readers reporting at least 2 MiB PSRAM). Both include the responsive browser WebUI. Older installers retain the Universal fallback.
