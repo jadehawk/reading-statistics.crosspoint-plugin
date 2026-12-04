@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.19
+
+- Full: automatically regenerate an existing Reading Statistics sleep overlay after successful native server refresh, automatic refresh or Upload & Refresh. Keep the selected statistics source, goals, appearance and ownership protections; preserve the previous PNG on sync failure. No additional Wi-Fi request. Universal native binary unchanged (101 KiB); Full allocation unchanged (132 KiB).
+
 ## 0.1.18
 
 - Set a yearly book goal offline in the WebUI or Full native editor. Annual progress is shown only with valid year-specific completion counts. Native Techy-Notes PIN pairing supports the new paired overview completion fields; older servers remain compatible. Universal native binary unchanged.

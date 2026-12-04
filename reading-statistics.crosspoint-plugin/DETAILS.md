@@ -23,7 +23,7 @@ WebUI overlays support Top, Middle and Bottom with 40 px top and 64 px bottom cl
 
 The WebUI now preserves validated historical checkpoint titles and progress. The 101 KiB guest retains the older native history parser; native/WebUI historical parity and native overlay editing require the full variant.
 
-Distribution: both variants share plugin ID and version 0.1.18. Existing installers use the 101 KiB universal package. Variant-aware installers can choose the 132 KiB full package when at least 2 MiB of PSRAM is reported. Native functionality still depends on firmware support; Dessen is under development. Preserve existing settings and history when changing builds.
+Distribution: both variants share plugin ID and version 0.1.19. Existing installers use the 101 KiB universal package. Variant-aware installers can choose the 132 KiB full package when at least 2 MiB of PSRAM is reported. Native functionality still depends on firmware support; Dessen is under development. Preserve existing settings and history when changing builds.
 
 Full-screen sleep images (r31): Reading Statistics saves the original wallpaper as /rs-sleep-backup.bmp, and its persistent ownership record as /rs-sleep-owner. These files survive plugin removal. Verified legacy backups are migrated; unidentified backups and manually changed wallpapers are preserved. Off stops further captures and restores only a verified original wallpaper. Transparent overlays are separate. Update over the existing installation; do not uninstall first.
 
@@ -32,3 +32,5 @@ The r32 Universal guest requests 101 KiB after compacting ownership recovery and
 r32 Universal: native book covers are still used when supplied by the firmware. When a native cover is unavailable, use the stack-of-books illustration rather than decode cached thumbnails. Full retains the advanced cached thumbnail decoder. Sleep wallpaper recovery and the WebUI overlay notice remain available. The 101 KiB allocation passes the host stack guard; the Universal build has been device-tested.
 
 Overlay ownership: both editors use /rs-overlay-owner.png outside the removable plugin folder, with /rs-overlay-pending.png to preserve ownership across interrupted writes. A matching old web-overlay.png copy is accepted during migration. Unknown overlays remain protected. Universal keeps its exact r32 101 KiB native binary; Full remains 132 KiB. Update files over the installed plugin, not by uninstalling first.
+
+On the Full variant, a successful native server refresh or Upload & Refresh automatically regenerates an existing owned sleep overlay, respecting its selected statistics source, goals and appearance. Disabled, foreign and failed-sync overlays are left unchanged. Universal continues to configure overlays through the WebUI.

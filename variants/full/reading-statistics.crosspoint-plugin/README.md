@@ -42,7 +42,7 @@ Sleep overlays support Top, Middle, and Bottom with at least 40 px of clear spac
 
 The stock history provider maintains checksummed book-cache blocks during startup. An unchanged history reuses the cache; missing, corrupt or changed data triggers a rebuild. Calendar and Books navigation do not reread session history. Save & Refresh Overlay displays a processing message before working. The stock history parser validates historical replacement baselines and additive import checkpoints before applying their totals and book metadata. Replaced raw session prefixes are not counted again. The cache is automatically rebuilt when its format or history fingerprint changes. Temporary navigation tracing has been removed from the guest.
 
-Distribution: both variants share plugin ID and version 0.1.18. Existing installers use the 101 KiB universal package. Variant-aware installers can choose the 132 KiB full package when at least 2 MiB of PSRAM is reported. Native functionality still depends on firmware support; Dessen is under development. Preserve existing settings and history when changing builds.
+Distribution: both variants share plugin ID and version 0.1.19. Existing installers use the 101 KiB universal package. Variant-aware installers can choose the 132 KiB full package when at least 2 MiB of PSRAM is reported. Native functionality still depends on firmware support; Dessen is under development. Preserve existing settings and history when changing builds.
 
 Full-screen sleep images (r31): Reading Statistics saves the original wallpaper as /rs-sleep-backup.bmp, and its persistent ownership record as /rs-sleep-owner. These files survive plugin removal. Verified legacy backups are migrated; unidentified backups and manually changed wallpapers are preserved. Off stops further captures and restores only a verified original wallpaper. Transparent overlays are separate. Update over the existing installation; do not uninstall first.
 
@@ -53,3 +53,5 @@ Overlay ownership: both editors use /rs-overlay-owner.png outside the removable 
 On touch devices, the native overlay editor uses extra spacing and a reserved status area instead of resolution/back hints. The Sleep Screen picker separates the Sleep Overlay configuration action from full-screen choices.
 
 Yearly book targets can be configured without server access. Progress is displayed only for a valid annual completion count from the selected server. On Full, Techy-Notes PIN pairing requires the updated paired overview endpoint for annual progress.
+
+On the Full variant, a successful native server refresh or Upload & Refresh automatically regenerates an existing owned sleep overlay, respecting its selected statistics source, goals and appearance. Disabled, foreign and failed-sync overlays are left unchanged. Universal continues to configure overlays through the WebUI.
