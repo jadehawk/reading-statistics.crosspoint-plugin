@@ -1,18 +1,14 @@
 {
   "name": "reading-statistics",
   "title": "Reading Statistics",
-  "description": "Reading stats & sync (Dessen App)",
+  "description": "Reading stats and sleep overlays in WebUI. On-device dashboard with Dessen.",
   "author": "Jadehawk",
   "version": "0.1.17",
   "compatibility": {
     "firmware_family": [
       "crosspoint"
     ],
-    "plugin_api_min": 1,
-    "requires": [
-      "stats.native.v1",
-      "ui.dashboard.v2"
-    ]
+    "plugin_api_min": 1
   },
   "home_shortcut": {
     "label": "Reading Statistics",
@@ -31,7 +27,11 @@
     "icons/calendar.pbm",
     "icons/bars.pbm",
     "icons/speed.pbm",
-    "app.bin"
+    "app.bin",
+    "plugin.js",
+    "style.css",
+    "web-core.js",
+    "web-overlay.js"
   ],
   "id": "reading-statistics",
   "permissions": {
@@ -46,15 +46,20 @@
         "/.crosspoint/reading_sessions.jsonl",
         "/Books/**",
         "/sleep.bmp",
-        "/sleep-backup.bmp"
+        "/sleep-backup.bmp",
+        "/rs-sleep-backup.bmp",
+        "/rs-sleep-owner"
       ],
       "write": [
         "/sleep.bmp",
-        "/sleep-backup.bmp"
+        "/rs-sleep-backup.bmp",
+        "/rs-sleep-owner"
       ],
       "delete": [
         "/sleep.bmp",
-        "/sleep-backup.bmp"
+        "/sleep-backup.bmp",
+        "/rs-sleep-backup.bmp",
+        "/rs-sleep-owner"
       ]
     },
     "library": true,
@@ -75,5 +80,14 @@
     "history_identity": true,
     "kosync_read": true,
     "history_import": true
-  }
+  },
+  "home": true,
+  "variants": [
+    {
+      "id": "full",
+      "asset": "reading-statistics-full-0.1.17.crosspoint-plugin.zip",
+      "priority": 100,
+      "min_psram_mb": 2
+    }
+  ]
 }

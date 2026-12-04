@@ -1,13 +1,34 @@
 # Reading Statistics
 
-**Reading Statistics (Dessen App)** for current Razor-Crest firmware, with optional Techy-Notes sync or configured KOSync account access and a native SD dashboard fallback.
+A universal plugin with a compact responsive WebUI dashboard and an optional
+on-device Dessen application. Works with CrossPoint's existing browser plugin
+API; no account is needed for local history. Expand the plugin card to browse
+Overview, Books, Sleep and Server. Server statistics can be read from
+CrossPoint Sync or Techy-Notes Sync using explicitly entered sync credentials.
+Optional remembered login saves a reusable authentication key on the SD card; it is not encrypted and must be treated as a password. Browser uploads remain disabled pending safe duplicate-session reconciliation.
 
-Explore global and individual-book reading time, counted sessions, qualified page turns, time-of-day patterns, a seven-day chart, and a numbered monthly Reading Calendar with Best Day, Daily Average, and Reading Consistency insights.
+Sleep overlays are generated on demand in the browser and saved as a
+transparent PNG. Choose local or combined statistics, a daily goal, position
+and independent paper borders and small monochrome decorators, including airplanes. Refresh manually to update the overlay.
+A compatible transparent sleep mode is required. The plugin does not replace
+the underlying wallpaper or another plugin's overlay.
 
-The sixth page can preview and import existing CrossInk and vCodex reading history into the native JSONL reading history. Import requires a second confirmation, preserves source files, and uses durable receipts to prevent duplicate imports.
+Dessen: clean hosts provide local native statistics. Updated Razor-Crest
+hosts provide enhanced native history, pairing, upload and sync. The native
+application remains the tested r32 101 KiB guest. This universal package includes the shared WebUI improvements; native overlay editing is not included.
 
-**Compatibility:** Plugin Hub requires `stats.native.v1` and `ui.dashboard.v2`. Stock CrossPoint is excluded from discovery starting with v0.1.14 until the necessary upstream support is available. No KOSync configuration or Techy-Notes account is required. Local statistics remain offline. A durable pairing credential outside the installed plugin folder survives uninstall/reinstall. Server sync is opt-in and targets the production Techy-Notes server. Dessen mode on updated Razor-Crest supports batched cumulative history upload and refresh, with declarative event synchronization reserved for fallback mode.
+WebUI can also save a server metrics snapshot for the full native variant. The 101 KiB guest in this package does not have the native overlay editor.
 
-On compatible updated firmware, use the existing KOSync account for read-only CrossPoint-compatible server statistics, or choose Techy-Notes pairing for full sync. Settings groups connection, actions and preferences. The KOSync option never exposes account credentials to the app.
+WebUI overlays support Top, Middle and Bottom with 40 px top and 64 px bottom clearance. The 101 KiB guest uses shared adaptive native navigation and does not include the native overlay or calendar cache changes.
 
-The r16 app supports native Wi-Fi selection during pairing, separate-history confirmation, and explicit history transfer after re-pairing a replacement reader. Previously uploaded reading time is retained without duplication. Reading progress still uses the separate KOSync flow. Requires matching firmware and Techy-Notes server 0.1.5 for transfer. The guest allocation is 98 KiB. r16 adds explicit re-pair recovery for HTTP 401 from Techy-Notes refresh, history upload and Web PIN requests, preserving local history and upload checkpoints. Other network and server failures do not invalidate pairing. No additional firmware or server changes are required for r16.
+The WebUI now preserves validated historical checkpoint titles and progress. The 101 KiB guest retains the older native history parser; native/WebUI historical parity and native overlay editing require the full variant.
+
+Distribution: both variants share plugin ID and version 0.1.17. Existing installers use the 101 KiB universal package. Variant-aware installers can choose the 132 KiB full package when at least 2 MiB of PSRAM is reported. Native functionality still depends on firmware support; Dessen is under development. Preserve existing settings and history when changing builds.
+
+Full-screen sleep images (r31): Reading Statistics saves the original wallpaper as /rs-sleep-backup.bmp, and its persistent ownership record as /rs-sleep-owner. These files survive plugin removal. Verified legacy backups are migrated; unidentified backups and manually changed wallpapers are preserved. Off stops further captures and restores only a verified original wallpaper. Transparent overlays are separate. Update over the existing installation; do not uninstall first.
+
+The r32 Universal guest requests 101 KiB after compacting ownership recovery and removing its guest-side cached thumbnail decoder. Configure transparent overlays in Reading Statistics in the WebUI. The native sleep screen picker contains a non-selectable notice.
+
+r32 Universal: native book covers are still used when supplied by the firmware. When a native cover is unavailable, use the stack-of-books illustration rather than decode cached thumbnails. Full retains the advanced cached thumbnail decoder. Sleep wallpaper recovery and the WebUI overlay notice remain available. The 101 KiB allocation passes the host stack guard; the Universal build has been device-tested.
+
+Overlay ownership: both editors use /rs-overlay-owner.png outside the removable plugin folder, with /rs-overlay-pending.png to preserve ownership across interrupted writes. A matching old web-overlay.png copy is accepted during migration. Unknown overlays remain protected. Universal keeps its exact r32 101 KiB native binary; Full remains 132 KiB. Update files over the installed plugin, not by uninstalling first.

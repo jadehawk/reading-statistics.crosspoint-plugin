@@ -1,0 +1,95 @@
+{
+  "name": "reading-statistics",
+  "title": "Reading Statistics",
+  "description": "Reading stats and sleep overlays in WebUI. On-device dashboard with Dessen.",
+  "author": "Jadehawk",
+  "version": "0.1.17",
+  "compatibility": {
+    "firmware_family": [
+      "crosspoint"
+    ],
+    "plugin_api_min": 1
+  },
+  "home_shortcut": {
+    "label": "Reading Statistics",
+    "target": "dashboard",
+    "icon": "stats"
+  },
+  "files": [
+    "manifest.json",
+    "device.json",
+    "README.md",
+    "DETAILS.md",
+    "icons/book.pbm",
+    "icons/clock.pbm",
+    "icons/sessions.pbm",
+    "icons/turns.pbm",
+    "icons/calendar.pbm",
+    "icons/bars.pbm",
+    "icons/speed.pbm",
+    "app.bin",
+    "plugin.js",
+    "style.css",
+    "web-core.js",
+    "web-overlay.js"
+  ],
+  "id": "reading-statistics",
+  "permissions": {
+    "filesystem": {
+      "app_directory": [
+        "read",
+        "write",
+        "delete",
+        "list"
+      ],
+      "read": [
+        "/.crosspoint/reading_sessions.jsonl",
+        "/Books/**",
+        "/sleep.bmp",
+        "/sleep-backup.bmp",
+        "/sleep-overlay.png",
+        "/sleep-overlay.bmp",
+        "/rs-sleep-backup.bmp",
+        "/rs-sleep-owner",
+        "/rs-overlay-owner.png",
+        "/rs-overlay-pending.png"
+      ],
+      "write": [
+        "/sleep.bmp",
+        "/sleep-overlay.png",
+        "/rs-sleep-backup.bmp",
+        "/rs-sleep-owner",
+        "/rs-overlay-owner.png",
+        "/rs-overlay-pending.png"
+      ],
+      "delete": [
+        "/sleep.bmp",
+        "/sleep-backup.bmp",
+        "/sleep-overlay.png",
+        "/rs-sleep-backup.bmp",
+        "/rs-sleep-owner",
+        "/rs-overlay-owner.png",
+        "/rs-overlay-pending.png"
+      ]
+    },
+    "library": true,
+    "credentials": {
+      "shared": [
+        "/.crosspoint/reading-statistics-token.json"
+      ]
+    },
+    "network": {
+      "origins": [
+        "https://sync.techy-notes.com"
+      ],
+      "handoff": true
+    }
+  },
+  "optional_permissions": {
+    "device_identity": true,
+    "history_identity": true,
+    "kosync_read": true,
+    "history_import": true
+  },
+  "home": true
+}

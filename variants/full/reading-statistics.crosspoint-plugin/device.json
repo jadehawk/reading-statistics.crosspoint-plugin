@@ -1,0 +1,163 @@
+{
+  "title": "Reading Statistics",
+  "dashboard": {
+    "source": "reading-stats.v1",
+    "pages": [
+      {
+        "title": "Overall Statistics",
+        "widgets": [
+          {
+            "type": "reading_snapshot",
+            "border": "rounded",
+            "corner_radius": 12
+          },
+          {
+            "type": "metric",
+            "label": "Sessions",
+            "field": "sessions",
+            "icon": "sessions",
+            "compact": true,
+            "border": "rounded",
+            "corner_radius": 9
+          },
+          {
+            "type": "metric",
+            "label": "Page Turns",
+            "field": "qualified_turns",
+            "icon": "turns",
+            "compact": true,
+            "border": "rounded",
+            "corner_radius": 9
+          },
+          {
+            "type": "time_of_day",
+            "label": "Time of Day",
+            "border": "rounded",
+            "corner_radius": 9
+          },
+          {
+            "type": "week_bars",
+            "label": "Latest 7 Days",
+            "border": "rounded",
+            "corner_radius": 9
+          }
+        ]
+      },
+      {
+        "title": "Current Book",
+        "widgets": [
+          {
+            "type": "hero",
+            "field": "total_seconds",
+            "scope": "current-book",
+            "icon": "book",
+            "border": "rounded",
+            "corner_radius": 12
+          },
+          {
+            "type": "metric",
+            "label": "Sessions",
+            "field": "sessions",
+            "icon": "sessions",
+            "border": "rounded",
+            "corner_radius": 9,
+            "compact": true,
+            "scope": "current-book"
+          },
+          {
+            "type": "metric",
+            "label": "Page Turns",
+            "field": "qualified_turns",
+            "icon": "turns",
+            "border": "rounded",
+            "corner_radius": 9,
+            "compact": true,
+            "scope": "current-book"
+          },
+          {
+            "type": "metric",
+            "label": "Active Days",
+            "field": "active_days",
+            "icon": "calendar",
+            "border": "rounded",
+            "corner_radius": 9,
+            "compact": true,
+            "scope": "current-book"
+          },
+          {
+            "type": "metric",
+            "label": "Avg. / Turn",
+            "field": "seconds_per_turn",
+            "icon": "speed",
+            "border": "chamfered",
+            "corner_radius": 9,
+            "compact": true,
+            "scope": "current-book"
+          },
+          {
+            "type": "time_of_day",
+            "label": "Time of Day",
+            "border": "rounded",
+            "corner_radius": 9,
+            "scope": "current-book"
+          }
+        ]
+      },
+      {
+        "title": "Your Week",
+        "widgets": [
+          {
+            "type": "week_bars",
+            "label": "Latest 7 Days",
+            "border": "rounded",
+            "corner_radius": 9
+          },
+          {
+            "type": "time_of_day",
+            "label": "Time of Day",
+            "period": "week",
+            "border": "rounded",
+            "corner_radius": 9
+          },
+          {
+            "type": "metric",
+            "label": "Last Read Day",
+            "field": "latest_day_seconds",
+            "icon": "clock",
+            "border": "rounded",
+            "corner_radius": 9
+          }
+        ]
+      },
+      {
+        "title": "Reading Calendar",
+        "widgets": [
+          {
+            "type": "month_calendar",
+            "border": "rounded",
+            "corner_radius": 9
+          },
+          {
+            "type": "month_insights",
+            "border": "rounded",
+            "corner_radius": 9
+          }
+        ]
+      },
+      {
+        "title": "All Books",
+        "widgets": [
+          {
+            "type": "book_list",
+            "label": "All Books"
+          }
+        ]
+      }
+    ]
+  },
+  "version": "0.1.17",
+  "dessen": {
+    "entry": "app.bin"
+  },
+  "description": "Reading stats and sleep overlays in WebUI. On-device dashboard with Dessen."
+}

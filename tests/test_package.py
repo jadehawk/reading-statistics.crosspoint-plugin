@@ -1,152 +1,91 @@
-"""Validate the standalone device-only plugin payload and firmware contract."""
+"""Universal package and native compatibility contract."""
 import json
-import re
+import os
 import struct
+import hashlib
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "reading-statistics.crosspoint-plugin"
-REQUIRED_FILES = {"manifest.json", "device.json", "README.md", "DETAILS.md", "app.bin"} | {
-    f"icons/{name}.pbm" for name in ("book", "clock", "sessions", "turns", "calendar", "bars", "speed")
-}
+P = Path(os.environ.get("READSTATS_PAYLOAD",ROOT / "reading-statistics.crosspoint-plugin"))
+M = json.loads((P / "manifest.json").read_text(encoding="utf-8"))
+D = json.loads((P / "device.json").read_text(encoding="utf-8"))
 
+class PackageTests(unittest.TestCase):
+    def test_manifest_matches_payload(self):
+        actual = {p.relative_to(P).as_posix() for p in P.rglob("*") if p.is_file()}
+        self.assertEqual(set(M["files"]), actual)
+        self.assertEqual(len(M["files"]), len(actual))
+        self.assertEqual(M["name"], M["id"])
+        self.assertEqual(M["version"], D["version"])
+        self.assertEqual(M["description"], D["description"])
+    def test_discovery(self):
+        self.assertEqual(M["compatibility"], {"firmware_family": ["crosspoint"], "plugin_api_min": 1})
+        self.assertTrue({"plugin.js", "web-core.js", "web-overlay.js", "style.css", "app.bin"} <= set(M["files"]))
+    def test_verified_native_binary(self):
+        data = (P / "app.bin").read_bytes()
+        allocation=struct.unpack_from("<I",data,4)[0]
+        verified={103424: '0b22067bf9d9d033838d46aeef4c7bba819052ada6f5456c872f317467c3b6c5', 135168: '7968d4fe1e2f64379cb4cc199b950ce84c07d32c27a6120cd0b8b818af865064'}
+        self.assertIn(allocation,verified)
+        self.assertEqual(hashlib.sha256(data).hexdigest(),verified[allocation])
+    def test_variant_identity_and_shared_webui(self):
+        fallback=ROOT / "reading-statistics.crosspoint-plugin"
+        full=ROOT / "variants/full/reading-statistics.crosspoint-plugin"
+        u=json.loads((fallback/"manifest.json").read_text(encoding="utf-8"))
+        f=json.loads((full/"manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(u["variants"], [{"id":"full","asset":f"reading-statistics-full-{u['version']}.crosspoint-plugin.zip","priority":100,"min_psram_mb":2}])
+        self.assertNotIn("variants",f)
+        for key in ("name","id","version","title","description","author","compatibility","files"):
+            self.assertEqual(u[key],f[key])
+        self.assertEqual(struct.unpack_from("<I",(fallback/"app.bin").read_bytes(),4)[0],101*1024)
+        self.assertEqual(struct.unpack_from("<I",(full/"app.bin").read_bytes(),4)[0],132*1024)
+        for file in u["files"]:
+            if file not in ("manifest.json","app.bin","README.md","DETAILS.md"):
+                self.assertEqual((fallback/file).read_bytes(),(full/file).read_bytes(),file)
 
-class PluginPackageTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.manifest = json.loads((PLUGIN / "manifest.json").read_text(encoding="utf-8"))
-        cls.device = json.loads((PLUGIN / "device.json").read_text(encoding="utf-8"))
-
-    def test_manifest_and_discovery(self):
-        meta = self.manifest
-        self.assertEqual(meta["name"], "reading-statistics")
-        self.assertEqual(PLUGIN.name, meta["name"] + ".crosspoint-plugin")
-        self.assertRegex(meta["version"], r"^\d+\.\d+\.\d+$")
-        self.assertEqual(meta["compatibility"], {
-            "firmware_family": ["crosspoint"],
-            "plugin_api_min": 1,
-            "requires": ["stats.native.v1", "ui.dashboard.v2"],
-        })
-        self.assertEqual(meta["description"], "Reading stats & sync (Dessen App)")
-        self.assertEqual(self.device["description"], meta["description"])
-        self.assertEqual(set(meta["files"]), REQUIRED_FILES)
-        for name in meta["files"]:
-            self.assertRegex(name, r"^[A-Za-z0-9._/-]+$")
-            self.assertNotIn("..", Path(name).parts)
-            self.assertTrue((PLUGIN / name).is_file(), name)
-
-    def test_dessen_guest_allocation(self):
-        app = (PLUGIN / "app.bin").read_bytes()
-        self.assertEqual(struct.unpack_from("<I", app, 4)[0], 98 * 1024)
-        self.assertLess(len(app), 98 * 1024)
-
-    def test_home_shortcut_contract(self):
-        shortcut = self.manifest["home_shortcut"]
-        self.assertEqual(shortcut, {"label": "Reading Statistics", "target": "dashboard", "icon": "stats"})
-        self.assertEqual(self.device["dashboard"]["source"], "reading-stats.v1")
-
-    def test_dashboard_layout(self):
-        doc = self.device
-        self.assertEqual(doc["dashboard"]["source"], "reading-stats.v1")
-        self.assertEqual(doc["title"], self.manifest["title"])
-        pages = doc["dashboard"]["pages"]
-        self.assertEqual([p["title"] for p in pages], [
-            "Overall Statistics", "Current Book", "Your Week",
-            "Reading Calendar", "All Books", "Import Statistics", "Server Sync"
-        ])
-        self.assertTrue(all(0 < len(p["widgets"]) <= 6 for p in pages))
-        self.assertEqual([w["type"] for w in pages[4]["widgets"]], ["book_list"])
-        self.assertEqual([w["type"] for w in pages[5]["widgets"]], ["legacy_import"])
-        self.assertEqual([w["type"] for w in pages[6]["widgets"]], ["server_sync"])
-        self.assertEqual(pages[3]["title"], "Reading Calendar")
-        self.assertEqual([w["type"] for w in pages[3]["widgets"]],
-                         ["month_calendar", "month_insights"])
-        self.assertLessEqual((PLUGIN / "device.json").stat().st_size, 8192)
-        known = {"metric", "hero", "reading_snapshot", "week_bars", "time_of_day", "month_calendar", "month_insights", "book_list", "legacy_import", "server_sync"}
-        self.assertTrue(all(w["type"] in known for p in pages for w in p["widgets"]))
-        self.assertEqual(
-            [w.get("label", "") for w in pages[0]["widgets"]],
-            ["", "Sessions", "Page Turns", "Time of Day", "Latest 7 Days"]
-        )
-        self.assertEqual(
-            [w.get("label", "") for w in pages[1]["widgets"]],
-            ["", "Sessions", "Page Turns", "Active Days", "Avg. / Turn", "Time of Day"]
-        )
-        self.assertTrue(all(w.get("scope") == "current-book" for w in pages[1]["widgets"]))
-        self.assertEqual(pages[0]["title"], "Overall Statistics")
-        self.assertEqual(pages[1]["title"], "Current Book")
-        self.assertNotIn("label", pages[0]["widgets"][0])
-        self.assertNotIn("label", pages[1]["widgets"][0])
-        self.assertEqual(pages[4]["widgets"][0]["label"], "All Books")
-        for page in pages:
-            for widget in page["widgets"]:
-                if widget.get("field") == "qualified_turns":
-                    self.assertEqual(widget["label"], "Page Turns")
-
-    def test_native_dashboard_widgets_remain_available_on_compatible_firmware(self):
-        widgets = {
-            widget["type"] for page in self.device["dashboard"]["pages"]
-            for widget in page["widgets"]
-        }
-        self.assertTrue({"time_of_day", "month_calendar", "month_insights"} <= widgets)
-        self.assertEqual(self.manifest["compatibility"]["requires"], ["stats.native.v1", "ui.dashboard.v2"])
-        self.assertEqual(self.device["dashboard"]["source"], "reading-stats.v1")
-
-    def test_bounded_icon_assets(self):
-        icons = {w["icon"] for page in self.device["dashboard"]["pages"]
-                 for w in page["widgets"] if "icon" in w}
-        self.assertLessEqual(len(icons), 8)
-        for name in icons:
-            self.assertRegex(name, r"^[a-z0-9_-]{1,32}$")
-            self.assertIn(f"icons/{name}.pbm", self.manifest["files"])
-        for path in sorted((PLUGIN / "icons").glob("*.pbm")):
-            raw = path.read_bytes()
-            self.assertEqual(len(raw), 809)
-            self.assertTrue(raw.startswith(b"P4\n80 80\n"), path.name)
-            self.assertTrue(any(byte != 0 for byte in raw[9:]), path.name)
-            self.assertTrue(any(byte != 0xFF for byte in raw[9:]), path.name)
-
-    def test_dashboard_card_contract(self):
-        pages = self.device["dashboard"]["pages"]
-        self.assertEqual(pages[0]["widgets"][0], {
-            "type": "reading_snapshot", "border": "rounded", "corner_radius": 12
-        })
-        self.assertTrue(all(w.get("scope", "global") == "global" for w in pages[0]["widgets"]))
-        self.assertEqual(pages[1]["widgets"][0]["type"], "hero")
-        self.assertTrue(pages[1]["widgets"][0].get("show_value", True))
-        self.assertEqual([w["type"] for w in pages[0]["widgets"][1:]],
-                         ["metric", "metric", "time_of_day", "week_bars"])
-        self.assertTrue(all(w["compact"] is True for w in pages[0]["widgets"][1:3]))
-        self.assertTrue(all(w["compact"] is True for w in pages[1]["widgets"][1:5]))
-        self.assertEqual(pages[1]["widgets"][-1]["scope"], "current-book")
-        self.assertEqual([w["type"] for w in pages[2]["widgets"]],
-                         ["week_bars", "time_of_day", "metric"])
-        self.assertEqual(pages[2]["widgets"][1]["period"], "week")
-        for page_index in (0, 1, 2):
-            for widget in pages[page_index]["widgets"]:
-                if widget["type"] in ("time_of_day", "week_bars"):
-                    self.assertEqual(widget["border"], "rounded")
-
-        for widget in pages[3]["widgets"]:
-            self.assertEqual(widget["border"], "rounded")
-            self.assertEqual(widget["corner_radius"], 9)
-            self.assertNotIn("scope", widget)
-            self.assertNotIn("field", widget)
-        self.assertEqual(set(pages[4]["widgets"][0]), {"type", "label"})
-        self.assertTrue(all(w.get("border") in ("rounded", "chamfered")
-                            for page in (pages[0], pages[1])
-                            for w in page["widgets"] if w["type"] in ("metric", "hero", "reading_snapshot")))
-
-    def test_no_browser_component_or_embedded_data(self):
-        self.assertFalse((PLUGIN / "plugin.js").exists())
-        self.assertEqual(
-            set(f.name for f in PLUGIN.iterdir()),
-            {"manifest.json", "device.json", "README.md", "DETAILS.md", "icons", "app.bin"}
-        )
-        text = (PLUGIN / "README.md").read_text(encoding="utf-8")
-        self.assertIn("/.crosspoint/plugins/reading-statistics/", text)
-
-
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    def test_legacy_catalog_disabled(self):
+        self.assertFalse({"browse","auth","token","events","events_fallback_only"} & D.keys())
+        self.assertEqual(D["dessen"], {"entry":"app.bin"})
+    def test_native_home_shortcut_preserved(self):
+        self.assertTrue(M["home"])
+        self.assertEqual(M["home_shortcut"]["target"], "dashboard")
+        self.assertEqual(D["dashboard"]["source"], "reading-stats.v1")
+        self.assertEqual(len(D["dashboard"]["pages"]), 5)
+    def test_manifest_limits(self):
+        self.assertLessEqual((P/"manifest.json").stat().st_size,4096)
+        self.assertLessEqual((P/"device.json").stat().st_size,8192)
+        self.assertLessEqual((P/"README.md").stat().st_size,16384)
+    def test_icons(self):
+        for f in (P/"icons").glob("*.pbm"):
+            self.assertTrue(f.read_bytes().startswith(b"P4\n80 80\n"))
+            self.assertEqual(f.stat().st_size,809)
+    def test_native_network_permissions_preserved(self):
+        self.assertEqual(M["permissions"]["network"], {"origins":["https://sync.techy-notes.com"],"handoff":True})
+        self.assertTrue(M["optional_permissions"]["history_identity"])
+        fs=M["permissions"]["filesystem"]
+        allocation=struct.unpack_from("<I",(P/"app.bin").read_bytes(),4)[0]
+        expected=["/sleep.bmp"]
+        if allocation==132*1024:
+            expected.append("/sleep-overlay.png")
+            self.assertIn("/sleep-overlay.bmp",fs["read"])
+            self.assertIn("/sleep-overlay.png",fs["delete"])
+        expected.extend(["/rs-sleep-backup.bmp","/rs-sleep-owner"])
+        if allocation==132*1024:
+            expected.extend(["/rs-overlay-owner.png","/rs-overlay-pending.png"])
+            for op in ("read","write","delete"):
+                for path in ("/rs-overlay-owner.png","/rs-overlay-pending.png"):
+                    self.assertIn(path,fs[op])
+        self.assertEqual(fs["write"],expected)
+        for path in ("/sleep.bmp","/rs-sleep-backup.bmp","/rs-sleep-owner"):
+            self.assertIn(path,fs["read"])
+            self.assertIn(path,fs["write"])
+            self.assertIn(path,fs["delete"])
+        self.assertIn("/sleep-backup.bmp",fs["read"])
+        self.assertIn("/sleep-backup.bmp",fs["delete"])
+        self.assertNotIn("/sleep-backup.bmp",fs["write"])
+        if allocation==101*1024:
+            self.assertLessEqual(1+sum(len(fs[x]) for x in ("read","write","delete"))+len(M["permissions"]["credentials"]["shared"]),16)
+    def test_documentation(self):
+        text=(P/"README.md").read_text(encoding="utf-8")
+        for term in ["File Transfer","Refresh Sleep","transparent sleep mode","Dessen","not yet enabled"]:
+            self.assertIn(term,text)

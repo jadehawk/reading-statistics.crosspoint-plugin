@@ -2,16 +2,13 @@
 
 ## 0.1.17
 
-- r16: require re-pairing after HTTP 401 from Techy-Notes refresh, history upload or Web PIN requests. Preserve local reading history and upload checkpoints; do not invalidate pairing for other network or server failures. Retain the 98 KiB guest allocation and existing firmware/server requirements.
-
-- r15: batch history upload and calendar refresh, native Wi-Fi selection on pairing, additive CrossInk 2.0 and vCodex history import, explicit new-history and hardware-transfer confirmations, and hardware-bound local pairing. Preserve original history IDs and avoid duplicate server totals. Requires matching firmware and server 0.1.5 for transfer.
-- r15 uses a 98 KiB guest allocation. Picco hardware transfer and subsequent upload verified; X3/X4 allocation remains pending. No release published yet.
-
-- Improve physical-button focus with shaded Settings buttons and selected book rows, and replace missing Dessen book covers with a lightweight stack-of-books illustration.
-- Improve the stock Dessen fallback with adaptive typography, per-book logged reading time, last recorded progress, and unknown indicators for unavailable time-of-day data. Plugin Hub requirements remain unchanged.
-
-- Reduce the Dessen guest allocation from 90 KiB to 86 KiB by sharing compiled helpers, using exact RV32IM-friendly arithmetic, and compacting confirmation and active network operation states, and sharing statistics cache operations, and reducing temporary dashboard labels and footer buffers. Preserve permissions and functionality.
-- Display Wi-Fi and synchronization progress during history upload and server refresh, with an extended waiting message on physical-button readers and a connected checkmark on currently supported touch readers.
+- One plugin identity and version with two validated packages: Universal (101 KiB guest allocation) and Full (132 KiB, for compatible readers reporting at least 2 MiB PSRAM). Both include the responsive browser WebUI. Older installers retain the Universal fallback.
+- Browse local reading statistics, books, calendar and reading activity in the WebUI, with optional read-only CrossPoint Sync or Techy-Notes Sync statistics. Browser credentials remain in memory by default; remembered login is explicitly opt-in.
+- Create transparent sleep overlays with selected statistics, daily/yearly goals where available, three positions, independent paper borders and decorators. Full adds the native editor with touch-friendly spacing, a dedicated configuration section and status messages; Universal configures overlays through the WebUI.
+- Preserve original wallpapers and persistent overlay ownership across updates or reinstallations; migrate verified legacy backups, recover interrupted writes and protect unknown images.
+- Full adds validated history checkpoint replay and persistent native book caches; Universal retains the compact native history parser and lightweight cover fallback.
+- Improve native settings, focus shading, progress feedback, pairing recovery, history import and resumable synchronization on compatible enhanced firmware.
+- Validated the Universal build on X4 and the Full build on Picco during device testing. Native functions require supported Dessen firmware; Full on Razor-Crest requires the updated permission parser. Server statistics availability depends on the selected service.
 
 ## 0.1.16
 

@@ -1,6 +1,5 @@
 {
   "title": "Reading Statistics",
-  "description": "Reading stats & sync (Dessen App)",
   "dashboard": {
     "source": "reading-stats.v1",
     "pages": [
@@ -153,91 +152,12 @@
             "label": "All Books"
           }
         ]
-      },
-      {
-        "title": "Import Statistics",
-        "widgets": [
-          {
-            "type": "legacy_import",
-            "label": "Legacy data preview"
-          }
-        ]
-      },
-      {
-        "title": "Server Sync",
-        "widgets": [
-          {
-            "type": "server_sync",
-            "label": "Techy-Notes server pairing"
-          }
-        ]
       }
     ]
-  },
-  "token": {
-    "file": "/.crosspoint/reading-statistics-token.json",
-    "path": "token",
-    "persist": true
-  },
-  "auth": {
-    "type": "device_code",
-    "request": {
-      "url": "https://sync.techy-notes.com/api/device/code",
-      "method": "POST"
-    },
-    "poll": {
-      "url": "https://sync.techy-notes.com/api/device/token",
-      "method": "POST",
-      "headers": {
-        "Content-Type": "application/json"
-      },
-      "body": "{\"device_code\":\"{device_code}\"}"
-    },
-    "display_url": "sync.techy-notes.com/link",
-    "qr_hint": "Scan to pair your reader with Techy-Notes",
-    "manual_hint": "Enter the XXXX-XXXX code on the website"
-  },
-  "browse": {
-    "format": "json",
-    "url": "https://sync.techy-notes.com/api/device/catalog",
-    "headers": {
-      "Authorization": "Bearer {token}"
-    },
-    "items": "items",
-    "fields": {
-      "title": "title",
-      "author": "subtitle",
-      "description": "description",
-      "id": "id"
-    },
-    "page_size": 8
-  },
-  "events_fallback_only": true,
-  "events": {
-    "sleep.enter": {
-      "download": {
-        "url": "https://sync.techy-notes.com/api/device/overview",
-        "headers": {
-          "Authorization": "Bearer {token}"
-        },
-        "dest": "server-overview.json"
-      }
-    },
-    "reader.session": {
-      "request": {
-        "method": "POST",
-        "url": "https://sync.techy-notes.com/api/device/sessions",
-        "headers": {
-          "Authorization": "Bearer {token}",
-          "Content-Type": "application/json"
-        },
-        "body": "{\"v\":\"1\",\"id\":\"{event.id}\",\"document\":\"{event.document}\",\"start_time\":\"{event.start_time}\",\"end_time\":\"{event.end_time}\",\"duration_seconds\":\"{event.duration_seconds}\",\"start_progress_bp\":\"{event.start_progress_bp}\",\"end_progress_bp\":\"{event.end_progress_bp}\",\"book\":\"{event.book}\"}"
-      },
-      "connect": true
-    }
   },
   "version": "0.1.17",
   "dessen": {
     "entry": "app.bin"
-  }
+  },
+  "description": "Reading stats and sleep overlays in WebUI. On-device dashboard with Dessen."
 }

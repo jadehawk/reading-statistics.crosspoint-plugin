@@ -1,0 +1,120 @@
+﻿<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:14px sans-serif;margin:8px}.card{max-width:900px;margin:auto;--border-color:#ccc;--card-bg:#fff}</style></head><body><div class="card" id="host"></div><pre id="result">RUNNING</pre>
+<script>
+let mount;window.CrossPoint={registerPlugin(fn){mount=fn;}};
+const files=new Map(),calls=[];let serverStatus=200;
+const history='/.crosspoint/reading_sessions.jsonl';
+const dir='/.crosspoint/plugins/reading-statistics';
+const start=Math.floor(Date.now()/1000)-600;
+const doc='0123456789abcdef0123456789abcdef',oldDoc='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+const day=Math.floor((start-new Date().getTimezoneOffset()*60)/86400);
+const baseline=[
+ {type:'rc-baseline-total',v:1,seconds:600,sessions:1,periods:[600,0,0,0]},
+ {type:'rc-baseline-total',v:1,doc,seconds:600,sessions:1,periods:[600,0,0,0],title:'Test book',to:5371},
+ {type:'rc-baseline-total',v:1,doc:oldDoc,seconds:0,sessions:0,periods:[0,0,0,0],title:'Historical only',to:9917},
+ {type:'rc-baseline-day',v:1,day,seconds:600}
+].map(r=>JSON.stringify(r));
+let h=2166136261;for(const b of new TextEncoder().encode(baseline.join('\n')+'\n'))h=Math.imul(h^b,16777619)>>>0;
+files.set(history,new TextEncoder().encode([JSON.stringify({doc,start,secs:600,tz:-new Date().getTimezoneOffset(),title:'Superseded',to:1000}),JSON.stringify({type:'rc-baseline-begin',v:1,records:baseline.length}),...baseline,JSON.stringify({type:'rc-baseline-end',v:1,hash:h})].join('\n')+'\n'));
+
+function mockResponse(data,status=200){
+ const b=typeof data==='string'?new TextEncoder().encode(data):data;
+ return {ok:status>=200&&status<300,status,text:async()=>new TextDecoder().decode(b),
+ json:async()=>JSON.parse(new TextDecoder().decode(b)),arrayBuffer:async()=>b.slice().buffer};
+}
+window.fetch=async(url,options={})=>{
+ calls.push([url,options.method||'GET',options.headers]);
+ if(url==='/api/status')return mockResponse(JSON.stringify({device:'X3'}));
+ if(url.startsWith('/download?')){const p=new URLSearchParams(url.split('?')[1]).get('path');return files.has(p)?mockResponse(files.get(p)):mockResponse('',404);}
+ if(url.startsWith('https://sync.techy-notes.com/api/v1/stats/overview?'))return serverStatus!==200?mockResponse('',serverStatus):mockResponse(JSON.stringify({finished_this_year:12,books_finished:15}));
+ if(url.startsWith('https://sync.techy-notes.com/api/v1/stats/summary'))return serverStatus!==200?mockResponse('',serverStatus):mockResponse(JSON.stringify({seconds:7200,sessions:4,completed:2,tod:[0,0,0,0],daily:[{date:new Date().toISOString().slice(0,10),seconds:7200}]}));
+ if(url==='/delete'){files.delete(options.body.get('path'));return mockResponse('OK');}
+ throw Error('Unexpected fetch '+url);
+};
+const api={dir,pluginFile:f=>'../reading-statistics.crosspoint-plugin/'+f,writeFile:async(p,data)=>{const v=Uint8Array.from(atob(data),x=>x.charCodeAt(0));files.set(p,v);return {ok:true,bytes:v.length};}};
+</script><script src="../reading-statistics.crosspoint-plugin/plugin.js"></script><script>
+(async()=>{
+const check=(x,m)=>{if(!x)throw Error(m);};
+const click=t=>{const e=[...document.querySelectorAll('#host button')].find(e=>e.textContent===t);check(e,'missing button '+t);e.click();};
+const until=fn=>new Promise((resolve,reject)=>{const observer=new MutationObserver(check);function check(){const err=document.querySelector('.rs-error');if(err){observer.disconnect();reject(Error(err.textContent));}else if(fn()){observer.disconnect();resolve();}}observer.observe(document.getElementById('host'),{subtree:true,childList:true,characterData:true});check();});
+try{
+const host=document.getElementById('host');localStorage.removeItem('reading-statistics-expanded');await mount(host,api);
+const stylesheet=host.querySelector('link[rel=stylesheet]');if(!stylesheet.sheet)await new Promise((resolve,reject)=>{stylesheet.onload=resolve;stylesheet.onerror=reject;});
+document.querySelector('.rs-header').click();
+check(!document.querySelector('.rs-body').hidden,'expand');
+check(document.querySelector('.rs-metrics').textContent.includes('10m'),'local total');
+click('Books');const books=document.querySelector('.rs-content').textContent;check(books.includes('Test book')&&books.includes('Historical only')&&books.includes('53% complete')&&books.includes('99% complete')&&!books.includes('Superseded')&&!books.includes(oldDoc),'validated historical book list and floor progress');
+click('Sleep');
+let canvas=document.querySelector('canvas');check(canvas.width===528&&canvas.height===792,'X3 automatic size');
+check(canvas.getContext('2d').getImageData(0,0,1,1).data[3]===0,'transparent exterior');
+const details=[...document.querySelectorAll('.rs-disclosure')];details.forEach(d=>d.open=true);
+const pick=value=>{const input=[...document.querySelectorAll('.rs-controls input[type=radio]')].find(e=>e.value===value);check(input,'missing radio '+value);input.click();};
+pick('Receipt');pick('Airplanes');pick('eego_a4');
+check(canvas.width===552&&canvas.height===768,'A4 override');
+check(details[0].querySelector('summary small').textContent==='Receipt · Airplanes','independent choices');
+pick('xteink_x4');check(canvas.width===480&&canvas.height===800,'X4 override');
+check(!document.querySelector('input[value=Vines]'),'no vines');
+check(canvas.getContext('2d').getImageData(20,700,1,1).data[3]>0,'card rendered');
+const grid=document.querySelector('.rs-radio-grid');
+host.style.maxWidth='850px';
+const wide=document.querySelector('.rs-controls').clientWidth;
+if(wide>350)check(getComputedStyle(grid).gridTemplateColumns.split(' ').length===3,'three-column grid: controls='+wide+', grid='+grid.clientWidth+', columns='+getComputedStyle(grid).gridTemplateColumns+', viewport='+innerWidth);
+host.style.maxWidth='310px';check(getComputedStyle(grid).gridTemplateColumns.split(' ').length===2,'two-column grid');
+check(host.scrollWidth<=host.clientWidth+1,'no narrow overflow');host.style.maxWidth='';
+const C=globalThis.ReadingStatsWebCore,O=globalThis.ReadingStatsWebOverlay;
+for(const border of C.BORDERS)for(const decorator of C.DECORATORS){
+ const tmp=document.createElement('canvas');O.drawOverlay(tmp,[['Today','10m'],['Streak','1 day']],{...C.settings({border,decorator,device:'xteink_x3'})});
+ check(tmp.getContext('2d').getImageData(0,0,1,1).data[3]===0,'transparent '+border+' '+decorator);
+}
+for(const device of ['xteink_x4','xteink_x3','eego_a4'])for(const position of ['Top','Middle','Bottom']){
+ const tmp=document.createElement('canvas');O.drawOverlay(tmp,[['Today','10m'],['Streak','1 day']],C.settings({device,position,border:'Receipt',decorator:'Airplanes'}));
+ const ctx=tmp.getContext('2d'),a=ctx.getImageData(0,0,tmp.width,40).data,b=ctx.getImageData(0,tmp.height-64,tmp.width,64).data;
+ check(!a.some((v,i)=>i%4===3&&v)&&!b.some((v,i)=>i%4===3&&v),'transparent charging margins '+device+' '+position);
+}
+pick('Middle');check(canvas.getContext('2d').getImageData(240,400,1,1).data[3]>0,'centered overlay');pick('Bottom');
+click('Refresh Sleep Overlay');await until(()=>document.querySelector('.rs-content').textContent.includes('Sleep overlay refreshed.'));
+check(files.has('/sleep-overlay.png'),'PNG written');check(files.has('/rs-overlay-owner.png'),'persistent ownership recorded');
+const oldOverlay=files.get('/sleep-overlay.png');files.delete('/rs-overlay-owner.png');files.set(dir+'/web-overlay.png',oldOverlay);
+click('Refresh Sleep Overlay');await until(()=>document.querySelector('.rs-content').textContent.includes('Sleep overlay refreshed.'));
+check(files.has('/rs-overlay-owner.png')&&!files.has(dir+'/web-overlay.png'),'legacy owner migrated');
+click('Remove our overlay');await until(()=>document.querySelector('.rs-content').textContent.includes('overlay removed.'));
+check(!files.has('/sleep-overlay.png')&&!files.has('/rs-overlay-owner.png'),'removed');
+const snapshotPath=dir+'/web-overlay-stats.json';const loginPath=dir+'/web-sync-login.json';const pinPath=dir+'/web-login.json';const pin=new TextEncoder().encode(JSON.stringify({user_code:'TEST-PIN',expires_at:999}));files.set(pinPath,pin);
+function enter(remember){
+ document.querySelector('.rs-content select').value='techy';
+ document.querySelector('.rs-content input[type=text]').value='demo';
+ document.querySelector('.rs-content input[type=password]').value='dummy';
+ const opt=document.querySelector('.rs-remember input');
+ check(!opt.checked,'remember unchecked by default');
+ check(document.querySelector('.rs-login-notice').hidden,'warning hidden initially');
+ if(remember){opt.click();check(!document.querySelector('.rs-login-notice').hidden,'warning visible on opt-in');}
+ click('Connect & Verify');
+}
+click('Server');enter(false);await until(()=>document.querySelector('.rs-content').textContent.includes('2h 0m all-time reading'));
+check(!files.has(loginPath),'no credential saved without opt-in');const snap=JSON.parse(new TextDecoder().decode(files.get(snapshotPath)));check(snap.total===7200&&snap.annual===12&&!('key' in snap)&&!('user' in snap),'metrics-only snapshot');
+click('Disconnect');await until(()=>document.querySelector('.rs-content').textContent.includes('Disconnected.'));
+enter(true);await until(()=>document.querySelector('.rs-content').textContent.includes('Login remembered on this reader.'));
+check(files.has(loginPath),'login saved');
+const record=JSON.parse(new TextDecoder().decode(files.get(loginPath)));
+check(record.key===C.md5('dummy')&&!('password' in record),'stored key only');
+check(calls.filter(x=>x[0].startsWith('https://')).every(x=>x[2]['x-auth-key']===record.key),'hash used for auth');
+host.replaceChildren();await mount(host,api);
+if(document.querySelector('.rs-body').hidden)document.querySelector('.rs-header').click();
+click('Server');check(document.querySelector('.rs-content').textContent.includes('Login remembered on this reader.'),'restored after remount');
+click('Sleep');pick('All devices');check(document.querySelector('.rs-controls').textContent.includes('Set Books Read Goal (Year)'),'annual goal shown');const annual=[...document.querySelectorAll('.rs-checks label')].find(e=>e.textContent.includes('Yearly book goal'));annual.querySelector('input').click();click('Refresh Sleep Overlay');await until(()=>document.querySelector('.rs-content').textContent.includes('Sleep overlay refreshed.'));
+click('Server');click('Disconnect');await until(()=>document.querySelector('.rs-content').textContent.includes('Disconnected.'));
+check(!files.has(loginPath)&&!files.has(snapshotPath),'disconnect removes saved login and snapshot');check(files.get(pinPath)===pin,'native web PIN preserved');
+files.set(loginPath,new TextEncoder().encode(JSON.stringify(record)));serverStatus=503;
+host.replaceChildren();await mount(host,api);click('Server');check(files.has(loginPath),'temporary failure preserves login');
+check(document.querySelector('.rs-content').textContent.includes('Refresh to retry'),'temporary error retry');
+serverStatus=401;host.replaceChildren();await mount(host,api);click('Server');
+check(!files.has(loginPath)&&!files.has(snapshotPath),'401 removes rejected saved key and snapshot');
+check(document.querySelector('.rs-content').textContent.includes('Sign in again'),'rejected credential notice');
+serverStatus=200;files.set(pinPath,new TextEncoder().encode(JSON.stringify(record)));
+host.replaceChildren();await mount(host,api);click('Server');
+check(files.has(loginPath)&&!files.has(pinPath),'legacy r25 login migrated');
+check(calls.filter(x=>x[0].startsWith('https://')).every(x=>x[1]==='GET'),'read-only server');
+check(document.documentElement.scrollWidth<=document.documentElement.clientWidth,'no horizontal overflow');
+document.getElementById('result').textContent='PASS: local dashboard, 21 overlay combinations, responsive grids, device detection, opt-in login, remount, disconnect, 503 and 401 handling';
+}catch(e){document.getElementById('result').textContent='FAIL: '+e.message;}
+})();
+</script></body></html>
