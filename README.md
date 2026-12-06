@@ -26,9 +26,9 @@ Run:
 ## Hardware-aware package variants
 
 The direct-child payload is the universal 101 KiB build, tested on X4 with clean
-Dessen and enhanced firmware. The optional full 132 KiB payload lives in
-variants/full/reading-statistics.crosspoint-plugin/. Both contain the same WebUI
-and exact installed file set. The full build adds the native overlay editor,
+Dessen and enhanced firmware. The optional full 448 KiB payload lives in
+variants/full/reading-statistics.crosspoint-plugin/. Both contain the same WebUI;
+Full bundles Metalio Plus bitmap fonts and their license; Universal uses tiny placeholders at the same paths to meet the Hub variant contract. The full build adds the native overlay editor,
 checkpoint replay and persistent book-cache optimizations; the universal build
 retains the older native history parser. Dessen is not yet released.
 
@@ -44,4 +44,4 @@ selection is still required before publishing.
 
 Persistent namespaced wallpaper recovery and a WebUI overlay notice are included in Universal. Full on Razor-Crest requires the firmware permission-rule coalescing fix.
 
-Overlay ownership: both editors use /rs-overlay-owner.png outside the removable plugin folder, with /rs-overlay-pending.png to preserve ownership across interrupted writes. A matching old web-overlay.png copy is accepted during migration. Unknown overlays remain protected. Universal keeps its exact r32 101 KiB native binary; Full remains 132 KiB. Update files over the installed plugin, not by uninstalling first.
+Overlay ownership: both editors use /rs-overlay-owner.png outside the removable plugin folder, with /rs-overlay-pending.png to preserve ownership across interrupted writes. A matching old web-overlay.png copy is accepted during migration. Unknown overlays remain protected. Universal keeps its exact r32 101 KiB native binary; Full remains 448 KiB. Update files over the installed plugin, not by uninstalling first.

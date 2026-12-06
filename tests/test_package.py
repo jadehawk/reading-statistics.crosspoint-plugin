@@ -25,7 +25,7 @@ class PackageTests(unittest.TestCase):
     def test_verified_native_binary(self):
         data = (P / "app.bin").read_bytes()
         allocation=struct.unpack_from("<I",data,4)[0]
-        verified={103424: '0b22067bf9d9d033838d46aeef4c7bba819052ada6f5456c872f317467c3b6c5', 135168: '35b867d9b3dcffaffab6b4624a28da09f8d68b28e2a1865427bc723b7859c9e0'}
+        verified={103424: '0b22067bf9d9d033838d46aeef4c7bba819052ada6f5456c872f317467c3b6c5', 458752: '394f57dd40a2b262a8fe6d2f3cecd8079558eab124b4ca93f41f8343919e003c'}
         self.assertIn(allocation,verified)
         self.assertEqual(hashlib.sha256(data).hexdigest(),verified[allocation])
     def test_variant_identity_and_shared_webui(self):
@@ -35,12 +35,20 @@ class PackageTests(unittest.TestCase):
         f=json.loads((full/"manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(u["variants"], [{"id":"full","asset":f"reading-statistics-full-{u['version']}.crosspoint-plugin.zip","priority":100,"min_psram_mb":2}])
         self.assertNotIn("variants",f)
-        for key in ("name","id","version","title","description","author","compatibility","files"):
+        for key in ("name","id","version","title","description","author","compatibility"):
             self.assertEqual(u[key],f[key])
+        self.assertEqual(set(f["files"]), set(u["files"]))
+        self.assertEqual((fallback/"metalio-fonts.bin").read_bytes().strip(), b"UNIVERSAL: no font payload")
+        self.assertLessEqual((fallback/"metalio-fonts-OFL.txt").stat().st_size, 256)
+        pack = (full/"metalio-fonts.bin").read_bytes()
+        self.assertEqual(pack[:4], b"RSF2")
+        self.assertEqual(struct.unpack_from("<I", pack, 4)[0], len(pack))
+        self.assertLessEqual(len(pack), 280*1024)
+        self.assertEqual(hashlib.sha256(pack).hexdigest(), "d01675d1e5958fe39abb2baa67d1d41f02e6957fe7eecaf6bab04f795d8b766e")
         self.assertEqual(struct.unpack_from("<I",(fallback/"app.bin").read_bytes(),4)[0],101*1024)
-        self.assertEqual(struct.unpack_from("<I",(full/"app.bin").read_bytes(),4)[0],132*1024)
+        self.assertEqual(struct.unpack_from("<I",(full/"app.bin").read_bytes(),4)[0],448*1024)
         for file in u["files"]:
-            if file not in ("manifest.json","app.bin","README.md","DETAILS.md"):
+            if file not in ("manifest.json","app.bin","README.md","DETAILS.md","metalio-fonts.bin","metalio-fonts-OFL.txt"):
                 self.assertEqual((fallback/file).read_bytes(),(full/file).read_bytes(),file)
 
     def test_legacy_catalog_disabled(self):
@@ -65,12 +73,12 @@ class PackageTests(unittest.TestCase):
         fs=M["permissions"]["filesystem"]
         allocation=struct.unpack_from("<I",(P/"app.bin").read_bytes(),4)[0]
         expected=["/sleep.bmp"]
-        if allocation==132*1024:
+        if allocation==448*1024:
             expected.append("/sleep-overlay.png")
             self.assertIn("/sleep-overlay.bmp",fs["read"])
             self.assertIn("/sleep-overlay.png",fs["delete"])
         expected.extend(["/rs-sleep-backup.bmp","/rs-sleep-owner"])
-        if allocation==132*1024:
+        if allocation==448*1024:
             expected.extend(["/rs-overlay-owner.png","/rs-overlay-pending.png"])
             for op in ("read","write","delete"):
                 for path in ("/rs-overlay-owner.png","/rs-overlay-pending.png"):

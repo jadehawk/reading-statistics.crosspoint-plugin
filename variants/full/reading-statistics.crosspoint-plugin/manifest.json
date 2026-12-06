@@ -3,7 +3,7 @@
   "title": "Reading Statistics",
   "description": "Reading stats and sleep overlays in WebUI. On-device dashboard with Dessen.",
   "author": "Jadehawk",
-  "version": "0.1.19",
+  "version": "0.1.20",
   "compatibility": {
     "firmware_family": [
       "crosspoint"
@@ -28,6 +28,8 @@
     "icons/bars.pbm",
     "icons/speed.pbm",
     "app.bin",
+    "metalio-fonts.bin",
+    "metalio-fonts-OFL.txt",
     "plugin.js",
     "style.css",
     "web-core.js",

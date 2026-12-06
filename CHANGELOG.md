@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.20
+
+- Full: improve Metalio E-Ink 4 Plus typography with bundled Noto Sans semibold and extra-bold bitmap fonts, consistent labels and unclipped settings. Other devices retain native fonts. Full guest allocation is now 448 KiB and requires at least 2 MiB PSRAM. Universal executable and its 101 KiB allocation are unchanged; two small placeholders satisfy the identical-path variant packaging contract.
+
 ## 0.1.19
 
 - Full: automatically regenerate an existing Reading Statistics sleep overlay after successful native server refresh, automatic refresh or Upload & Refresh. Keep the selected statistics source, goals, appearance and ownership protections; preserve the previous PNG on sync failure. No additional Wi-Fi request. Universal native binary unchanged (101 KiB); Full allocation unchanged (132 KiB).
