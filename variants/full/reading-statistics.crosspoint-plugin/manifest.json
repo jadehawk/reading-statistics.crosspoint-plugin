@@ -3,7 +3,7 @@
   "title": "Reading Statistics",
   "description": "Reading stats and sleep overlays in WebUI. On-device dashboard with Dessen.",
   "author": "Jadehawk",
-  "version": "0.1.20",
+  "version": "0.1.21",
   "compatibility": {
     "firmware_family": [
       "crosspoint"

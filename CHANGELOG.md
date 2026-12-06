@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.21
+
+- Both native variants: retain server statistics and last refresh time across plugin launches by avoiding unnecessary pairing-token writes. Bind legacy tokens before writing the overview cache. Automatic refresh now checks for a missing cache or a cache at least 12 hours old. Manual refresh remains available at any time. Guest allocations unchanged (101 KiB Universal, 448 KiB Full).
+
 ## 0.1.20
 
 - Full: improve Metalio E-Ink 4 Plus typography with bundled Noto Sans semibold and extra-bold bitmap fonts, consistent labels and unclipped settings. Other devices retain native fonts. Full guest allocation is now 448 KiB and requires at least 2 MiB PSRAM. Universal executable and its 101 KiB allocation are unchanged; two small placeholders satisfy the identical-path variant packaging contract.

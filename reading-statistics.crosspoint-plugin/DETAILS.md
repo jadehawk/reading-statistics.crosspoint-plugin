@@ -23,7 +23,7 @@ WebUI overlays support Top, Middle and Bottom with 40 px top and 64 px bottom cl
 
 The WebUI now preserves validated historical checkpoint titles and progress. The 101 KiB guest retains the older native history parser; native/WebUI historical parity and native overlay editing require the full variant.
 
-Distribution: both variants share plugin ID and version 0.1.20. Existing installers use the 101 KiB universal package. Variant-aware installers can choose the 448 KiB full package when at least 2 MiB of PSRAM is reported. Native functionality still depends on firmware support; Dessen is under development. Preserve existing settings and history when changing builds.
+Distribution: both variants share plugin ID and version 0.1.21. Existing installers use the 101 KiB universal package. Variant-aware installers can choose the 448 KiB full package when at least 2 MiB of PSRAM is reported. Native functionality still depends on firmware support; Dessen is under development. Preserve existing settings and history when changing builds.
 
 Full-screen sleep images (r31): Reading Statistics saves the original wallpaper as /rs-sleep-backup.bmp, and its persistent ownership record as /rs-sleep-owner. These files survive plugin removal. Verified legacy backups are migrated; unidentified backups and manually changed wallpapers are preserved. Off stops further captures and restores only a verified original wallpaper. Transparent overlays are separate. Update over the existing installation; do not uninstall first.
 

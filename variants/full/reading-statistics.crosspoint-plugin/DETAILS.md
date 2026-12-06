@@ -25,7 +25,7 @@ The stock history provider maintains checksummed book-cache blocks during startu
 
 Metalio Plus (684 × 1216): the Full application loads its packaged Noto Sans 16/17/18/21/27 pt SemiBold and ExtraBold bitmap fonts automatically. Other panels retain the firmware fonts. Unsupported characters and missing or invalid assets use the firmware renderer. The Dessen guest reserves 448 KiB at launch on Full devices; only the Metalio Plus reads the font data.
 
-Distribution: both variants share plugin ID and version 0.1.20. Existing installers use the 101 KiB universal package. Variant-aware installers can choose the 448 KiB full package when at least 2 MiB of PSRAM is reported. Native functionality still depends on firmware support; Dessen is under development. Preserve existing settings and history when changing builds.
+Distribution: both variants share plugin ID and version 0.1.21. Existing installers use the 101 KiB universal package. Variant-aware installers can choose the 448 KiB full package when at least 2 MiB of PSRAM is reported. Native functionality still depends on firmware support; Dessen is under development. Preserve existing settings and history when changing builds.
 
 Full-screen sleep images (r31): Reading Statistics saves the original wallpaper as /rs-sleep-backup.bmp, and its persistent ownership record as /rs-sleep-owner. These files survive plugin removal. Verified legacy backups are migrated; unidentified backups and manually changed wallpapers are preserved. Off stops further captures and restores only a verified original wallpaper. Transparent overlays are separate. Update over the existing installation; do not uninstall first.
 
