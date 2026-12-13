@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.22
+
+- Fix Metalio E-Ink 4 Plus transparent sleep overlays: use the physical 684 × 1216 canvas even when Dessen reports a smaller drawable area, scale typography, row spacing and decorations, and preserve the selected position and wallpaper.
+- Add native-resolution Metalio Plus WebUI device profiles to both variants and preserve the selected profile across native edits. Full manual and automatic overlay refresh use the same panel detection.
+- Tested on Metalio Plus hardware; 252 native overlay combinations and the exact 454 × 802 drawable-area regression passed. Full allocation remains 448 KiB; Universal native binary and its 101 KiB allocation remain unchanged.
+- Full statistics sleep-screen captures on Razor-Crest also require the matching firmware framebuffer fix; that fix is separate from this plugin release.
+
 ## 0.1.21
 
 - Both native variants: retain server statistics and last refresh time across plugin launches by avoiding unnecessary pairing-token writes. Bind legacy tokens before writing the overview cache. Automatic refresh now checks for a missing cache or a cache at least 12 hours old. Manual refresh remains available at any time. Guest allocations unchanged (101 KiB Universal, 448 KiB Full).

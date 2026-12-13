@@ -15,6 +15,7 @@ const DEVICES=Object.freeze([
  ['sticky','Seeed Sticky',480,800],
  ['m5stack_paper_mono','M5Stack Paper Mono',480,800],
  ['metalio_eink4','Metalio E-Ink 4',480,800],
+ ['metalio_eink4_plus','Metalio E-Ink 4 Plus',684,1216],
  ['onepage','OnePage',480,800],
  ['other','Other',480,800]
 ].map(Object.freeze));

@@ -112,6 +112,26 @@ test('device presets, detection, overrides and old appearance settings',()=>{
  assert.equal(C.settings({border:'Receipt',decorator:'Airplanes'}).decorator,'Airplanes');
 });
 
+test('Metalio E-Ink 4 Plus uses native portrait dimensions in both WebUI variants',()=>{
+ const full=require('../variants/full/reading-statistics.crosspoint-plugin/web-core.js');
+ for(const core of [C,full]){
+  for(const name of ['metalio_eink4_plus','Metalio E-Ink4-Plus','Metalio E-Ink 4 Plus']){
+   const detected=core.detectDevice(name);
+   assert.equal(detected,'metalio_eink4_plus');
+   const cfg=core.settings({},detected);
+   assert.deepEqual([cfg.width,cfg.height],[684,1216]);
+   assert.deepEqual(core.settings(core.sharedSettings(cfg)),cfg);
+   const ctx=new Proxy({}, {get(){return ()=>{};},set(){return true;}});
+   const canvas={getContext:()=>ctx};
+   O.drawOverlay(canvas,[['Today','42m'],['Streak','7 days']],cfg);
+   assert.deepEqual([canvas.width,canvas.height],[684,1216]);
+  }
+  assert.equal(core.detectDevice('metalio_eink4'),'metalio_eink4');
+  assert.deepEqual([core.settings({device:'metalio_eink4'}).width,core.settings({device:'metalio_eink4'}).height],[480,800]);
+  assert.equal(core.settings({device:'other'},'metalio_eink4_plus').device,'other');
+ }
+});
+
 test('annual book goal is shown only for a verified annual completion count',()=>{
  const s=C.serverStats({seconds:7200,sessions:4,completed:2,daily:[]});
  const p=C.settings({source:'All devices',yearGoal:25,metrics:['Yearly book goal','All time']});
