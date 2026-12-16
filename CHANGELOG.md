@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.23
+
+- Both variants: adapt pairing layout to shorter screens, reserve uninterrupted QR space and keep the pairing action separate; fit labels to available space.
+- Full: adapt native sleep-overlay rendering to the EEGO A4 panel and preserve existing native panel support.
+- Both variants: reduce history-upload memory pressure; the matching Razor-Crest firmware transport fix is required for the TLS heap regression.
+- Universal and Full retain their existing 101 KiB and 448 KiB guest allocations.
+
 ## 0.1.22
 
 - Fix Metalio E-Ink 4 Plus transparent sleep overlays: use the physical 684 × 1216 canvas even when Dessen reports a smaller drawable area, scale typography, row spacing and decorations, and preserve the selected position and wallpaper.

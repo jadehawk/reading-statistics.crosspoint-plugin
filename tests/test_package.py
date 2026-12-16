@@ -25,7 +25,7 @@ class PackageTests(unittest.TestCase):
     def test_verified_native_binary(self):
         data = (P / "app.bin").read_bytes()
         allocation=struct.unpack_from("<I",data,4)[0]
-        verified={103424: 'b19c2fe869d3dd9727a7c46ef472c7f560c94a4721487aed7c13707c87296bd6', 458752: 'c1feb99a0e9c5b1d4f5ba3212d3082fb2b865a04c8ab2af2fec5a670199c1c47'}
+        verified={103424: '41c9a8f87054483e05adfcbca7b988bda99cc9f43452ee7db6dbd72412c49c97', 458752: 'c4966b21a4b5a4acc782334fa8b7a5df407ab66732e97b6b64bf8ab081368281'}
         self.assertIn(allocation,verified)
         self.assertEqual(hashlib.sha256(data).hexdigest(),verified[allocation])
     def test_variant_identity_and_shared_webui(self):
