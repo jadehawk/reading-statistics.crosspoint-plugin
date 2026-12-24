@@ -25,7 +25,7 @@ class PackageTests(unittest.TestCase):
     def test_verified_native_binary(self):
         data = (P / "app.bin").read_bytes()
         allocation=struct.unpack_from("<I",data,4)[0]
-        verified={103424: '41c9a8f87054483e05adfcbca7b988bda99cc9f43452ee7db6dbd72412c49c97', 458752: 'c4966b21a4b5a4acc782334fa8b7a5df407ab66732e97b6b64bf8ab081368281'}
+        verified={103424: '41c9a8f87054483e05adfcbca7b988bda99cc9f43452ee7db6dbd72412c49c97', 458752: '1002374f80c55fc0e363823d3bae35a136a0f1eecc2c11305697ba58538bb3e1'}
         self.assertIn(allocation,verified)
         self.assertEqual(hashlib.sha256(data).hexdigest(),verified[allocation])
     def test_variant_identity_and_shared_webui(self):
@@ -43,7 +43,7 @@ class PackageTests(unittest.TestCase):
         pack = (full/"metalio-fonts.bin").read_bytes()
         self.assertEqual(pack[:4], b"RSF2")
         self.assertEqual(struct.unpack_from("<I", pack, 4)[0], len(pack))
-        self.assertLessEqual(len(pack), 280*1024)
+        self.assertLessEqual(len(pack), 248*1024)
         self.assertEqual(hashlib.sha256(pack).hexdigest(), "d01675d1e5958fe39abb2baa67d1d41f02e6957fe7eecaf6bab04f795d8b766e")
         self.assertEqual(struct.unpack_from("<I",(fallback/"app.bin").read_bytes(),4)[0],101*1024)
         self.assertEqual(struct.unpack_from("<I",(full/"app.bin").read_bytes(),4)[0],448*1024)

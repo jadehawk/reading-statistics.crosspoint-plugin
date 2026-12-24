@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.26
+
+- Full: sync pre-rendered, bounded server cover bitmaps by canonical book ID; use them offline in the book views.
+
+- Full: use the paired server's authoritative logical books, excluding unmatched local history; use canonical titles and series while retaining local cover and open actions. Universal native binary unchanged.
+
+## 0.1.25
+
+- Full: combine local and paired reading history in Books, group linked IDs, and show server-only details offline after refresh. Universal binary unchanged.
+
+## 0.1.24
+
+- Full: show combined, last-synced reading progress and per-book statistics from the updated Techy-Notes paired server API, with offline SD-card snapshots and local fallback.
+- Full: Books > Local retains both started and finished books; choose Reading Stats to reuse the Current Book layout for a selected title.
+- No remote raw history is imported; failed cache refreshes keep the previous complete snapshot. Universal retains its existing 101 KiB native binary; Full retains 448 KiB.
+
 ## 0.1.23
 
 - Both variants: adapt pairing layout to shorter screens, reserve uninterrupted QR space and keep the pairing action separate; fit labels to available space.
